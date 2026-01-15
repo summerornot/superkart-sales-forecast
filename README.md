@@ -15,6 +15,21 @@ Retail teams need accurate sales forecasts to make decisions on inventory planni
 - Selected tuned Random Forest for deployment due to strong performance and interpretability
 - Deployed backend API and frontend UI on Hugging Face Spaces
 
+## Model Performance Summary
+
+| Model | Split | R² | RMSE | MAE | MAPE |
+|---|---|---:|---:|---:|---:|
+| Tuned Random Forest | Test | 0.930 | 283.10 | 112.99 | 0.0398 |
+| Tuned Random Forest | Train | 0.966 | 195.34 | 78.74 | 0.0278 |
+| Tuned XGBoost | Test | 0.913 | 316.06 | 149.20 | 0.0511 |
+| Tuned XGBoost | Train | 0.998 | 50.74 | 30.75 | 0.0105 |
+
+**Key takeaways**
+- Tuned Random Forest achieved the best generalization performance on the test set (R² = 0.93).
+- Tuned XGBoost showed very strong training performance but larger train–test gap, indicating higher overfitting risk.
+- Random Forest was selected as the final model due to its stability and comparable accuracy with simpler behavior.
+
+
 ## Tech Stack
 - Python, Pandas, NumPy
 - scikit-learn, XGBoost
